@@ -46,7 +46,7 @@ class InventoryItem(droid: DroidBlock) : DroidItem(
             .addIngredient('#', GuiItems.background())
             .addIngredient('<', GuiItems.pagePrevious())
             .addIngredient('>', GuiItems.pageNext())
-            .addIngredient('d', ItemButton(droid.defaultItem!!.getItemStack()))
+            .addIngredient('d', ItemButton.of(droid.defaultItem!!.getOriginalTemplate()))
             .addIngredient('x', InvSupplier(droid.dynamic.inventory))
 
     @Suppress("UnstableApiUsage")

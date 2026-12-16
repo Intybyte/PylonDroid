@@ -7,7 +7,7 @@ import org.bukkit.Material
 object DroidItems : InitMeBro {
     val BASE_DROID = ItemStackBuilder.rebar(Material.IRON_BLOCK, DroidKeys.BASE_DROID)
         .build().also {
-            RebarItem.register(RebarItem::class.java, it, DroidKeys.BASE_DROID)
+            RebarItem.register(RebarItem::class.java, it)
             DroidPages.DROIDS.addItem(it)
         }
 

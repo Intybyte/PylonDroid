@@ -1,6 +1,6 @@
 package io.github.vaan.droid.data
 
-import io.github.pylonmc.rebar.config.Settings
+import io.github.pylonmc.rebar.config.ConfigSection
 import io.github.pylonmc.rebar.config.adapter.ConfigAdapter
 import org.bukkit.NamespacedKey
 
@@ -19,11 +19,11 @@ data class StaticDroidData(
 ) {
     constructor(key: NamespacedKey) : this(
         key,
-        Settings.get(key).getOrThrow("moving-speed", ConfigAdapter.INTEGER),
-        Settings.get(key).getOrThrow("reach", ConfigAdapter.INTEGER),
-        Settings.get(key).getOrThrow("damage", ConfigAdapter.INTEGER),
-        Settings.get(key).getOrThrow("stack-size", ConfigAdapter.INTEGER),
-        Settings.get(key).getOrThrow("tick-speed", ConfigAdapter.INTEGER),
-        Settings.get(key).getOrThrow("inventory-size", ConfigAdapter.INTEGER)
+        ConfigSection.fromSettings(key).getOrThrow("moving-speed", ConfigAdapter.INTEGER),
+        ConfigSection.fromSettings(key).getOrThrow("reach", ConfigAdapter.INTEGER),
+        ConfigSection.fromSettings(key).getOrThrow("damage", ConfigAdapter.INTEGER),
+        ConfigSection.fromSettings(key).getOrThrow("stack-size", ConfigAdapter.INTEGER),
+        ConfigSection.fromSettings(key).getOrThrow("tick-speed", ConfigAdapter.INTEGER),
+        ConfigSection.fromSettings(key).getOrThrow("inventory-size", ConfigAdapter.INTEGER)
     )
 }

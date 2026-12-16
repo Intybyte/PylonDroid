@@ -2,7 +2,7 @@ import net.minecrell.pluginyml.bukkit.BukkitPluginDescription
 
 // Specify what plugins to use
 plugins {
-    kotlin("jvm") version "2.2.0"
+    kotlin("jvm") version "2.3.0"
     // IntelliJ plugin
     idea
     // used to package needed dependencies into the jar
@@ -29,18 +29,13 @@ repositories {
 }
 
 // Get dependency versions from gradle.properties
-val coreVersion = project.properties["pylon-core.version"] as String
-val rebarPosition = "/IdeaProjects/parallel-dev-repo/rebar/rebar/build/libs/rebar-1.0.0-SNAPSHOT.jar"
 val userProfile: String = System.getenv("USERPROFILE")
 
 // Download dependencies
 dependencies {
     compileOnly(kotlin("stdlib"))
-    compileOnly(files("$userProfile/$rebarPosition"))
+    compileOnly("io.github.pylonmc:rebar:0.47.0-26.3")
     compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
-
-    compileOnly("xyz.xenondevs.invui:invui:2.0.0-beta.1")
-    compileOnly("xyz.xenondevs.invui:invui-kotlin:2.0.0-beta.1")
 }
 
 // Settings for IntelliJ
@@ -52,8 +47,7 @@ idea {
 }
 
 kotlin {
-    // Target JVM 21
-    jvmToolchain(21)
+    jvmToolchain(25)
 }
 
 // Configuration for the output JAR

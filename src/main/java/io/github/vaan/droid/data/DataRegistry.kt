@@ -60,11 +60,8 @@ enum class DataRegistry : Keyed, DataAccessor {
 
     companion object {
         val READ_ONLY_REGISTRIES = listOf(X, Y, Z, SS)
-        val REGISTRY_KEY = PylonDroid.Companion.key("registries")
 
-        val REGISTRY = RebarRegistry<DataRegistry>(REGISTRY_KEY).also {
-            RebarRegistry.Companion.addRegistry(it)
-        }
+        val REGISTRY = RebarRegistry<DataRegistry>()
 
         fun of(key: String) : DataRegistry? {
             try {

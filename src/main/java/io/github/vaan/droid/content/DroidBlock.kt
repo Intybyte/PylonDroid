@@ -1,11 +1,11 @@
 package io.github.vaan.droid.content
 
 import io.github.pylonmc.rebar.block.RebarBlock
-import io.github.pylonmc.rebar.block.base.RebarGuiBlock
-import io.github.pylonmc.rebar.block.base.RebarLogisticBlock
-import io.github.pylonmc.rebar.block.base.RebarTickingBlock
 import io.github.pylonmc.rebar.block.context.BlockBreakContext
 import io.github.pylonmc.rebar.block.context.BlockCreateContext
+import io.github.pylonmc.rebar.block.interfaces.GuiRebarBlock
+import io.github.pylonmc.rebar.block.interfaces.LogisticRebarBlock
+import io.github.pylonmc.rebar.block.interfaces.TickingRebarBlock
 import io.github.pylonmc.rebar.datatypes.RebarSerializers
 import io.github.pylonmc.rebar.logistics.LogisticGroupType
 import io.github.pylonmc.rebar.logistics.slot.VirtualInventoryLogisticSlot
@@ -27,7 +27,7 @@ import org.bukkit.inventory.ItemStack
 import org.bukkit.persistence.PersistentDataContainer
 import xyz.xenondevs.invui.gui.Gui
 
-class DroidBlock : RebarBlock, RebarTickingBlock, RebarGuiBlock, RebarLogisticBlock {
+class DroidBlock : RebarBlock, TickingRebarBlock, GuiRebarBlock, LogisticRebarBlock {
     val static: StaticDroidData
     var dynamic: DynamicDroidData
 
@@ -142,7 +142,7 @@ class DroidBlock : RebarBlock, RebarTickingBlock, RebarGuiBlock, RebarLogisticBl
     }
 
     override fun getDropItem(context: BlockBreakContext): ItemStack? {
-        val item = defaultItem?.getItemStack() ?: return null
+        val item = defaultItem?.createNewItemStack() ?: return null
         item.editPersistentDataContainer { pdc ->
             pdc.set(DYNAMIC_KEY, DynamicDroidDataSerializer, dynamic)
         }

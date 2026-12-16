@@ -30,11 +30,6 @@ interface Instruction : Keyed {
     }
 
     companion object {
-
-        val REGISTRY_KEY = PylonDroid.key("instructions")
-
-        val REGISTRY = RebarRegistry<Instruction>(REGISTRY_KEY).also {
-            RebarRegistry.addRegistry(it)
-        }
+        val REGISTRY = RebarRegistry<Instruction>()
     }
 }

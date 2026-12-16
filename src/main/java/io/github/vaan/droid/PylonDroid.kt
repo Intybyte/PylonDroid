@@ -23,9 +23,10 @@ class PylonDroid : JavaPlugin(), RebarAddon {
 
     override val javaPlugin: JavaPlugin = this
 
-    override val languages: Set<Locale> = setOf(Locale.ENGLISH)
-
     override val material: Material = Material.DEAD_BUSH
+
+    override val defaultLanguage: Locale
+        get() = Locale.ENGLISH
 
     companion object {
         // Stores the instance of the addon (there's only ever one)

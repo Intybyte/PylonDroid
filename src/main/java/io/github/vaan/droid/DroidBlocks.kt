@@ -7,6 +7,6 @@ import org.bukkit.Material
 object DroidBlocks : InitMeBro {
 
     override fun init() {
-        RebarBlock.register(DroidKeys.BASE_DROID, Material.IRON_BLOCK, DroidBlock::class.java)
+        RebarBlock.register(DroidBlock::class.java, Material.IRON_BLOCK, DroidKeys.BASE_DROID)
     }
 }
