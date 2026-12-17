@@ -18,7 +18,6 @@ class PylonDroid : JavaPlugin(), RebarAddon {
         DroidInstructions.init()
         DroidItems.init()
         DroidPages.init()
-        DroidBlocks.init()
     }
 
     override val javaPlugin: JavaPlugin = this
